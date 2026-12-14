@@ -10,7 +10,7 @@
  * @param {string} message - The error message if coercion fails
  * @returns {*} - Instance of provided Type
  *
- * @throws {TypeError} - If the value is not coercable.
+ * @throws {TypeError} - If the value is not coercable. The original error is available as `error.cause`.
  */
 export function coerce (value, Type, message) {
     if (value instanceof Type) {
@@ -21,7 +21,7 @@ export function coerce (value, Type, message) {
         return new Type(value);
     }
     catch (error) {
-        throw new TypeError(`${message} Inner Error: ${error.message}`);
+        throw new TypeError(`${message} Inner Error: ${error.message}`, { cause: error });
     }
 }
 export default coerce;

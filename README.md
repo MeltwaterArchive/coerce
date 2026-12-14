@@ -1,6 +1,7 @@
 # @meltwater/coerce
 
-[![Build Status](https://github.com/meltwater/coerce/actions/workflows/main.yaml/badge.svg)](https://github.com/meltwater/coerce/actions/workflows/main.yaml)
+[![NPM Pipeline](https://github.com/meltwater/coerce/actions/workflows/main.yaml/badge.svg?branch=master)](https://github.com/meltwater/coerce/actions/workflows/main.yaml?query=branch%3Amaster)
+
 A simple javascript package for type checking an object
 
 # Install
@@ -9,12 +10,16 @@ A simple javascript package for type checking an object
 npm i --save @meltwater/coerce
 ```
 
+Supports ES modules (`import`) and CommonJS (`require`).
+
 # Usage
 
 ```javascript
+import { coerce, coerceArray } from '@meltwater/coerce';
+
 class ValidatedObject {
     constructor({ value }) {
-        if(typeof value !== string) {
+        if (typeof value !== 'string') {
             throw new TypeError(`options.value must be a string. Provided value: ${value}`);
         }
 
@@ -25,12 +30,37 @@ class ValidatedObject {
 
 const badValue = { value: 1234 };
 coerce(badValue, ValidatedObject, 'Booooooom!');
-// This will throw a TypeError with the message 'Booooooom!'
+// This will throw a TypeError whose message starts with 'Booooooom!'
+// and includes the inner error message. The original error is on `error.cause`.
 
 const goodValue = { value: 'so good' };
 const typedValue = coerce(goodValue, ValidatedObject, 'Booooooom');
 // This will return a new object that is an instanceof ValidatedObject with typedValue.value === 'so good'
+
+const typedValues = coerceArray([goodValue, goodValue], ValidatedObject, 'Booooooom');
+// This will return an array of ValidatedObject instances
 ```
+
+# Development
+
+Requires the Node.js LTS version in [`.nvmrc`](.nvmrc) (Node 26, `lts/lithium`).
+
+```bash
+nvm use          # switch to the version in .nvmrc
+npm ci           # install dependencies
+npm test         # npm outdated + npm audit + eslint + node:test
+npm run test:live # re-run tests on change (node --test --watch)
+npm run build    # build cjs/, regenerate the API docs below and the types
+npm run demo     # run demo/index.mjs
+```
+
+`npm test` fails if any dependency is outdated or has a known vulnerability.
+
+# Releasing
+
+The [NPM Pipeline](.github/workflows/main.yaml) runs Test and Build on every push.
+Pushing a `v*` tag (e.g. via `npm version`) additionally publishes the package to npm.
+Publishing uses the `NPM_TOKEN` GitHub organization secret.
 
 # API reference
 
@@ -57,7 +87,7 @@ Otherwise this function attempts to construct a new instance
 
 <!---->
 
-*   Throws **[TypeError](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/TypeError)** If the value is not coercable.
+*   Throws **[TypeError](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/TypeError)** If the value is not coercable. The original error is available as `error.cause`.
 
 Returns **any** Instance of provided Type
 

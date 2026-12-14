@@ -14,8 +14,6 @@ export default [
             globals: {
                 ...globals.browser,
                 ...globals.amd,
-                ...globals.jasmine,
-                ...globals.jest,
                 ...globals.es2015,
                 ...globals.node
             }

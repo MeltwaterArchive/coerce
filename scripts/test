@@ -1,2 +1,4 @@
-clear
-jasmine --config=./jasmine.json
+#!/bin/bash
+set -e
+
+node --test 'src/**/*.spec.mjs'

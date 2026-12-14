@@ -13,7 +13,7 @@
     "postversion": "scripts/postversion-checks && git push --follow-tags",
     "pretest": "npm outdated && npm audit && eslint src/",
     "test": "scripts/test",
-    "test:live": "nodemon -x 'scripts/test' -w js,json --watch src/",
+    "test:live": "node --test --watch 'src/**/*.spec.mjs'",
     "types": "npx --package=typescript tsc src/index.mjs --declaration --allowJs --emitDeclarationOnly --outDir types",
     "update": "npx npm-check -uE"
   },
@@ -33,15 +33,13 @@
   },
   "homepage": "https://github.com/meltwater/coerce#readme",
   "devDependencies": {
-    "@babel/cli": "7.25.9",
-    "@babel/core": "7.26.0",
-    "@babel/preset-env": "7.26.0",
-    "@eslint/js": "9.13.0",
-    "eslint": "9.13.0",
-    "eslint-plugin-depend": "0.11.0",
-    "eslint-plugin-jsdoc": "50.4.3",
-    "globals": "15.11.0",
-    "jasmine": "5.4.0",
-    "nodemon": "3.1.7"
+    "@babel/cli": "8.1.7",
+    "@babel/core": "8.1.7",
+    "@babel/preset-env": "8.1.5",
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-depend": "1.5.0",
+    "eslint-plugin-jsdoc": "65.8.2",
+    "globals": "17.15.0"
   }
 }
